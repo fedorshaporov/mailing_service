@@ -7,4 +7,11 @@
     <li>Активных рассылок: {{ active_mailings }}</li>
     <li>Уникальных получателей: {{ total_recipients }}</li>
 </ul>
+
+<h2>Ваша статистика</h2>
+<ul>
+    <li>Всего попыток отправки: {{ total_attempts }}</li>
+    <li>Успешных попыток (отправлено писем): {{ success_attempts }}</li>
+    <li>Неуспешных попыток: {{ fail_attempts }}</li>
+</ul>
 {% endblock %}

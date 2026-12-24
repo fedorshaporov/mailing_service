@@ -51,6 +51,10 @@ class Mailing(models.Model):
         max_length=20, default=STATUS_CREATED, editable=False,
         verbose_name="Статус",
     )
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name="Активна (не отключена менеджером)",
+    )
     message = models.ForeignKey(
         Message, on_delete=models.CASCADE,
         related_name="mailings", verbose_name="Сообщение",
@@ -84,7 +88,6 @@ class Mailing(models.Model):
         if self.status != new_status:
             self.status = new_status
             self.save(update_fields=["status"])
-
 
 class MailingAttempt(models.Model):
     """Попытка отправки рассылки одному циклу получателей."""
