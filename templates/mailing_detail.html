@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load cache %}
+
+{% block content %}
+    {# Бейдж — ВНЕ кеша, всегда актуален #}
+    {% if not object.is_active %}
+        <span class="badge bg-danger">Отключена менеджером</span>
+    {% endif %}
+
+    {% cache 60 mailing_detail user.pk object.pk %}
+        <h1>{{ object.message.subject }}</h1>
+        <p>Начало отправки: {{ object.start_time|date:"d.m.Y H:i" }}</p>
+        <p>Конец отправки: {{ object.end_time|date:"d.m.Y H:i" }}</p>
+        <p>Статус: {{ object.status }}</p>
+        <p>Получателей: {{ object.recipients.count }}</p>
+
+        {% if object.attempts.all %}
+            <p>Последняя попытка: {{ object.attempts.all.0.attempt_time|date:"d.m.Y H:i" }}
+               — {{ object.attempts.all.0.status }}</p>
+        {% endif %}
+    {% endcache %}
+
+    {# Кнопки — вне кеша, состояние всегда свежее #}
+    <div>
+        <form method="post" action="{% url 'mailing:mailing_send' object.pk %}" style="display:inline">
+            {% csrf_token %}
+            <button type="submit">Отправить сейчас</button>
+        </form>
+
+        {% if user.is_superuser or user.is_staff %}
+            <form method="post" action="{% url 'mailing:mailing_toggle' object.pk %}" style="display:inline">
+                {% csrf_token %}
+                {% if object.is_active %}
+                    <button type="submit">Отключить</button>
+                {% else %}
+                    <button type="submit">Включить</button>
+                {% endif %}
+            </form>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<h1>Сервис рассылок</h1>
+<ul>
+    <li>Всего рассылок: {{ total_mailings }}</li>
+    <li>Активных рассылок: {{ active_mailings }}</li>
+    <li>Уникальных получателей: {{ total_recipients }}</li>
+</ul>
+
+<h2>Ваша статистика</h2>
+<ul>
+    <li>Всего попыток отправки: {{ total_attempts }}</li>
+    <li>Успешных попыток (отправлено писем): {{ success_attempts }}</li>
+    <li>Неуспешных попыток: {{ fail_attempts }}</li>
+</ul>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ object.subject }}</h1>
+<p>{{ object.body }}</p>
+<p>
+    <a href="{% url 'mailing:message_update' object.pk %}">Редактировать</a> |
+    <a href="{% url 'mailing:message_delete' object.pk %}">Удалить</a>
+</p>
+{% endblock %}
