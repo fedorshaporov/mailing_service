@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ view.title }}{% endblock %}
+{% block content %}
+<h1>{{ view.title }}</h1>
+<p><a href="{% url view.create_url_name %}">Добавить</a></p>
+<ul>
+    {% for object in object_list %}
+        <li><a href="{% url view.detail_url_name object.pk %}">{{ object }}</a></li>
+    {% empty %}
+        <li>Пока ничего нет</li>
+    {% endfor %}
+</ul>
+{% endblock %}

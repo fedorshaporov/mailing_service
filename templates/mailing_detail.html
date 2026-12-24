@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ object }}</h1>
+<p>Статус: <b>{{ object.status }}</b></p>
+<p>Начало: {{ object.start_time }}</p>
+<p>Конец: {{ object.end_time }}</p>
+<p>Письмо: {{ object.message }}</p>
+<p>Получателей: {{ object.recipients.count }}</p>
+<p>
+    <form method="post" action="{% url 'mailing:mailing_send' object.pk %}" style="display:inline">
+        {% csrf_token %}
+        <button type="submit">Отправить сейчас</button>
+    </form>
+    <a href="{% url 'mailing:mailing_update' object.pk %}">Редактировать</a> |
+    <a href="{% url 'mailing:mailing_delete' object.pk %}">Удалить</a>
+</p>
+{% endblock %}

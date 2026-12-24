@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Сервис рассылок{% endblock %}</title>
+</head>
+<body>
+<nav>
+    <a href="{% url 'mailing:home' %}">Главная</a> |
+    <a href="{% url 'mailing:recipient_list' %}">Клиенты</a> |
+    <a href="{% url 'mailing:message_list' %}">Сообщения</a> |
+    <a href="{% url 'mailing:mailing_list' %}">Рассылки</a> |
+    <a href="/admin/">Админка</a>
+</nav>
+<hr>
+{% block content %}{% endblock %}
+</body>
+</html>
