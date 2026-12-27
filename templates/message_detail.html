@@ -1,9 +1,18 @@
 {% extends "base.html" %}
+
+{% block title %}Сообщение: {{ object.subject }}{% endblock %}
+
 {% block content %}
-<h1>{{ object.subject }}</h1>
-<p>{{ object.body }}</p>
-<p>
-    <a href="{% url 'mailing:message_update' object.pk %}">Редактировать</a> |
-    <a href="{% url 'mailing:message_delete' object.pk %}">Удалить</a>
-</p>
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h1 class="h4 mb-0">{{ object.subject }}</h1>
+            <a href="{% url 'mailing:message_update' object.pk %}" class="btn btn-sm btn-outline-primary">Редактировать</a>
+        </div>
+        <div class="card-body">
+            <p class="mb-0" style="white-space: pre-line">{{ object.body }}</p>
+    </div>
+        <div class="card-footer">
+            <a href="{% url 'mailing:message_delete' object.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+        </div>
+    </div>
 {% endblock %}

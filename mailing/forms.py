@@ -41,8 +41,12 @@ class MailingForm(forms.ModelForm):
         start = cleaned_data.get("start_time")
         end = cleaned_data.get("end_time")
 
-        if start and start < timezone.now():
-            self.add_error("start_time", "Дата и время начала не могут быть в прошлом.")
+        # при редактировании разрешаем, если время не изменилось
+        if not (self.instance.pk and self.instance.start_time == start):
+            if start and start < timezone.now():
+                self.add_error(
+                    "start_time", "Дата и время начала не могут быть в прошлом."
+                )
 
         if start and end and start >= end:
             self.add_error("end_time", "Дата окончания должна быть позже даты начала.")

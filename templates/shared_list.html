@@ -1,13 +1,23 @@
 {% extends "base.html" %}
+
 {% block title %}{{ view.title }}{% endblock %}
+
 {% block content %}
-<h1>{{ view.title }}</h1>
-<p><a href="{% url view.create_url_name %}">Добавить</a></p>
-<ul>
-    {% for object in object_list %}
-        <li><a href="{% url view.detail_url_name object.pk %}">{{ object }}</a></li>
-    {% empty %}
-        <li>Пока ничего нет</li>
-    {% endfor %}
-</ul>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0">{{ view.title }}</h1>
+        <a href="{% url view.create_url_name %}" class="btn btn-primary">Добавить</a>
+    </div>
+
+    <div class="card">
+        <ul class="list-group list-group-flush">
+            {% for object in object_list %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <a href="{% url view.detail_url_name object.pk %}">{{ object }}</a>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </li>
+            {% empty %}
+                <li class="list-group-item text-muted">Пока ничего нет</li>
+            {% endfor %}
+        </ul>
+    </div>
 {% endblock %}

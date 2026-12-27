@@ -279,12 +279,19 @@ class MailingSendView(OwnerPermissionMixin, DetailView):
     def post(self, request, *args, **kwargs):
         mailing = self.get_object()
 
-        if not mailing.is_active:
+        if send_mailing_now(mailing):
+            messages.success(request, f"Отправлено писем: {mailing.recipients.count()}")
+        elif not (mailing.start_time <= timezone.now() <= mailing.end_time):
+            messages.error(
+                request,
+                f"Отправка запрещена: рассылка активна с {mailing.start_time:%d.%m.%Y %H:%M} "
+                f"по {mailing.end_time:%d.%m.%Y %H:%M}.",
+            )
+        else:
             messages.error(request, "Рассылка отключена менеджером. Запуск невозможен.")
-            return redirect("mailing:mailing_detail", pk=mailing.pk)
 
-        send_mailing_now(mailing, request)
         return redirect("mailing:mailing_detail", pk=mailing.pk)
+
 
 
 class UserListView(ManagerCheckMixin, ListView):
