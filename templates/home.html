@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Сервис рассылок</h1>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Всего рассылок</h5>
+                    <p class="display-6 mb-0">{{ total_mailings }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Активных рассылок</h5>
+                    <p class="display-6 mb-0 text-success">{{ active_mailings }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Уникальных получателей</h5>
+                    <p class="display-6 mb-0">{{ total_recipients }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="h4 mb-3">Ваша статистика</h2>
+    <div class="card">
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>Всего попыток отправки</span>
+                    <strong>{{ total_attempts }}</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>Успешных попыток (отправлено писем)</span>
+                    <strong class="text-success">{{ success_attempts }}</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>Неуспешных попыток</span>
+                    <strong class="text-danger">{{ fail_attempts }}</strong>
+                </li>
+            </ul>
+        </div>
+    </div>
+{% endblock %}

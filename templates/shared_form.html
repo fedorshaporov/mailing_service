@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ view.title }}{% endblock %}
+
+{% block content %}
+    <div class="card" style="max-width: 640px">
+        <div class="card-header">
+            <h1 class="h5 mb-0">{{ view.title }}</h1>
+        </div>
+        <div class="card-body">
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {{ form|crispy }}
+                <button type="submit" class="btn btn-primary mt-3">Сохранить</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}
